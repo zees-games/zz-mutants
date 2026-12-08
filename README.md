@@ -2,6 +2,24 @@ Mutants for Zombie Zone, a recommended Workshop pack. It ships the Parasite Host
 
 Workshop page: https://moddingcommunity.com/a/156-mutants
 
+## Download / Getting started
+
+This is a content pack for a GameSpice game, not a standalone download. Install [Godot 4.7](https://godotengine.org/download), then let [gs-bootstrap](https://github.com/gamespice-platform/bootstrap) clone the game and link this pack into it:
+
+```bash
+git clone https://github.com/gamespice-platform/bootstrap.git
+cd gs-bootstrap
+./bootstrap.sh
+```
+
+A ready-to-play bundle is not available yet; it is planned with the games' next release.
+
+## What's in it
+
+| What | Count | Which |
+| --- | --- | --- |
+| NPCs (`provides.json`) | 1 | Parasite Host |
+
 ## Monsters
 
 | Monster | Model | Licence |
