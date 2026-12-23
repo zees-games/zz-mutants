@@ -30,9 +30,9 @@ static func kit(dir: String) -> Dictionary:
 ## Per kind: the body, how tall (m), how wide against that, its colours, which bones are reshaped
 ## (bone -> scale), how hunched, its clips where they differ, and what it wears.
 const LOOKS := {
-	&"leaper": {"body": &"sam", "height": 1.7, "girth": 0.9, "skin": "9ea39a", "top": "262d3d", "bottom": "202226", "hat": "1d2230",
-		"bones": {"UpperArm.L*": 1.12, "UpperArm.R*": 1.12, "Head": 0.95}, "hunch": 0.35,
-		"clips": {"walk": &"crawl", "idle": &"crawl", "run_arms": &"crawl", "run": &"crawl"}, "wear": [], "blood": 0.6},
+	&"leaper": {"body": &"sam", "height": 1.7, "girth": 0.82, "skin": "8b9a62", "top": "4a1f1a", "bottom": "24201c", "hat": "3a2420", "hair": "16120e",
+		"bones": {"UpperArm.L*": 1.25, "UpperArm.R*": 1.25, "LowerArm.L*": 1.2, "LowerArm.R*": 1.2, "Head": 0.9}, "hunch": 0.45,
+		"clips": {"walk": &"crawl", "idle": &"crawl", "run_arms": &"crawl", "run": &"crawl"}, "wear": [&"spikes", &"boils", &"neck_growth", &"red_eyes"], "mark": "4a1210", "vein": "16240c", "blood": 0.9},
 	&"strangler": {"body": &"strangler", "height": 2.05, "girth": 0.78,
 		"bones": {"Neck": Vector3(0.9, 2.2, 0.9), "Head": 0.85, "Tongue1*": Vector3(1.5, 2.6, 1.5)}, "hunch": 0.3, "shamble": {"stoop": 0.3, "head": 0.45, "arms": -0.2, "swing": 0.5, "drag": 0.25, "sway": 0.18}, "wear": [], "blood": 2.0, "dirt": 0.0},
 	&"bloater": {"body": &"bloater", "height": 1.85, "girth": 1.4,
