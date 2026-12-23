@@ -9,4 +9,4 @@
 
 Licence checked 2026-11-25: CC BY 4.0 permits use, modification and redistribution with attribution. The model is used unchanged; its Mixamo skeleton is posed by code in `views/parasite_host_view.gd` (idle, walk, run, attack, hit, death).
 
-The Buff Mutant is modified: re-rigged and split into parts; loose shards removed, arm pieces rebound to the arm parts, and mounts added between the shoulders and the gun pods.
+The Buff Mutant is modified: re-rigged and split into parts; loose shards removed, arm pieces rebound to the arm parts, mounts added between the shoulders and the gun pods, and the two gun pods rebuilt as new geometry.
