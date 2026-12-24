@@ -64,7 +64,11 @@ const LOOKS := {
 		"bones": {"UpperLeg.L*": 0.04, "UpperLeg.R*": 0.04}, "hunch": 0.0,
 		"clips": {"idle": &"crawl", "walk": &"crawl", "run": &"crawl", "run_arms": &"crawl", "attack": &"crawl", "attack_idle": &"crawl", "attack_run": &"crawl", "hit": &"crawl", "jump_idle": &"crawl"}, "wear": [&"gore"], "blood": 0.55,
 		# The feet hang off the rig's root (IK), not the collapsed legs, so their mesh is cut away.
-		"cut": [&"Foot.L", &"Foot.R"]},
+		"cut": [&"Foot.L", &"Foot.R"],
+		# The crawl was made for a small head: its arms are swung out round this body's big one, degrees at the shoulder.
+		"clip_turns": {&"crawl": {"UpperArm": Vector3(0.0, 41.0, 0.0)}}},
 	&"riot": {"body": &"sam", "height": 1.85, "girth": 1.1, "skin": "7f8b6e", "top": "1e2430", "bottom": "1b1f28", "hat": "1c2230",
-		"bones": {}, "hunch": 0.05, "shamble": {"stoop": 0.05, "head": 0.05, "arms": -0.5, "hang": -0.8, "swing": 0.55, "drag": 0.4, "trail": 0.25, "sway": 0.1}, "wear": [&"helmet", &"shield"], "blood": 0.6},
+		# It stands and walks straight: the clips' own stoop puts the helmet through the shield.
+		"bones": {}, "hunch": 0.0, "shamble": {"stoop": 0.6, "head": 0.0, "arms": -0.5, "hang": -0.8, "swing": 0.55, "drag": 0.4, "trail": 0.25, "sway": 0.1}, "wear": [&"helmet", &"shield"], "blood": 0.6,
+		"clips": {"idle": &"ual_idle"}},
 }
