@@ -10,6 +10,12 @@ const MUTANT_CLIPS := "ZZ_PACK_DIR/zombies/mutant_clips.tres"
 const PARTS: Array[StringName] = [&"gunL", &"gunR", &"pack"]
 ## Where the exhaust sits on the back, in the view's own space (forward is -Z).
 const EXHAUST := Vector3(0.0, 1.5, 0.55)
+## The ground speed at which the walk and run clips' standing feet stay put (m/s; tools/build_mutant_clips.gd).
+const WALK_PACE := 1.61
+const RUN_PACE := 4.84
+## Starts to run above the first speed and walks again below the second.
+const RUN_ABOVE := 3.6
+const RUN_BELOW := 3.1
 
 var _rest: Dictionary = {}
 var _index: Dictionary = {}
@@ -93,20 +99,28 @@ func _clip_for(anim: int) -> StringName:
 	if _hit_t > 0.0:
 		return &"hit"
 
-	if _speed > 3.4:
+	if _speed > (RUN_BELOW if _player.current_animation == "run" else RUN_ABOVE):
 		return &"run"
 
 	return &"walk" if _speed > 0.25 else &"idle"
 
 
 func _play_clip(clip: StringName) -> void:
-	if _player.current_animation != String(clip):
+	var now := _player.current_animation
+
+	if now != String(clip):
+		var strides := (now == "walk" or now == "run") and (clip == &"walk" or clip == &"run")
+		var share := _player.current_animation_position / _player.current_animation_length if strides else 0.0
 		_player.play(clip, 0.12)
 
+		# Walk to run and back keeps the same foot down.
+		if strides:
+			_player.seek(share * _player.current_animation_length)
+
 	if clip == &"walk":
-		_player.speed_scale = clampf(_speed / 1.6, 0.5, 1.8)
+		_player.speed_scale = clampf(_speed / WALK_PACE, 0.3, 2.2)
 	elif clip == &"run":
-		_player.speed_scale = clampf(_speed / 4.5, 0.8, 1.5)
+		_player.speed_scale = clampf(_speed / RUN_PACE, 0.6, 1.6)
 	else:
 		_player.speed_scale = 1.0
 
