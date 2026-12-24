@@ -38,7 +38,7 @@ const LOOKS := {
 	&"bloater": {"body": &"bloater", "height": 1.85, "girth": 1.4,
 		"bones": {"Abdomen": Vector3(1.45, 1.0, 1.45), "Torso": Vector3(1.25, 1.0, 1.3), "Head": 0.9}, "hunch": 0.0, "shamble": {"stoop": 0.1, "swing": 0.45, "drag": 0.5, "trail": 0.2, "sway": 0.25, "hip": 0.25, "cadence": 0.8}, "wear": [], "blood": 2.0, "dirt": 0.0},
 	&"ram": {"body": &"arm", "height": 2.05, "girth": 1.1, "skin": "6e6152", "bottom": "2e3440",
-		"bones": {}, "hunch": 0.2, "shamble": {"stoop": 0.4, "head": -0.1, "arms": -0.35, "swing": 0.65, "drag": 0.5, "sway": 0.2, "hip": 0.2}, "wear": [], "mark": "3a2a24", "vein": "1c1814", "blood": 0.64,
+		"bones": {}, "hunch": 0.2, "shamble": {"stoop": 0.4, "head": -0.1, "arms": -0.35, "swing": 0.65, "drag": 0.5, "sway": 0.2, "hip": 0.2}, "wear": [], "mark": "5a3c30", "vein": "3e2e28", "blood": 0.64,
 		"clips": {"attack_idle": &"attack", "crawl": &"walk"}},
 	&"spitter": {"body": &"spitter", "height": 1.95, "girth": 0.8,
 		"bones": {"Neck": Vector3(0.9, 2.4, 0.9), "Head": 0.9}, "hunch": 0.15, "shamble": {"stoop": 0.3, "head": 0.55, "hang": -0.9, "swing": 0.5, "drag": 0.2}, "wear": [], "blood": 2.0, "dirt": 0.0, "glow": "4f8a12"},
@@ -56,7 +56,9 @@ const LOOKS := {
 		"wear": [], "blood": 2.0, "dirt": 0.0},
 	&"crawler": {"body": &"basic", "height": 1.75, "girth": 1.0, "skin": "6f7a55", "bottom": "3a3a30", "belt": "4a2020",
 		"bones": {"UpperLeg.L*": 0.04, "UpperLeg.R*": 0.04}, "hunch": 0.0,
-		"clips": {"idle": &"crawl", "walk": &"crawl", "run": &"crawl", "run_arms": &"crawl", "attack": &"crawl", "attack_idle": &"crawl", "attack_run": &"crawl", "hit": &"crawl", "jump_idle": &"crawl"}, "wear": [&"gore"], "blood": 0.55},
+		"clips": {"idle": &"crawl", "walk": &"crawl", "run": &"crawl", "run_arms": &"crawl", "attack": &"crawl", "attack_idle": &"crawl", "attack_run": &"crawl", "hit": &"crawl", "jump_idle": &"crawl"}, "wear": [&"gore"], "blood": 0.55,
+		# The feet hang off the rig's root (IK), not the collapsed legs, so their mesh is cut away.
+		"cut": [&"Foot.L", &"Foot.R"]},
 	&"riot": {"body": &"sam", "height": 1.85, "girth": 1.1, "skin": "7f8b6e", "top": "1e2430", "bottom": "1b1f28", "hat": "1c2230",
 		"bones": {}, "hunch": 0.05, "shamble": {"stoop": 0.05, "head": 0.05, "arms": -0.5, "hang": -0.8, "swing": 0.55, "drag": 0.4, "trail": 0.25, "sway": 0.1}, "wear": [&"helmet", &"shield"], "blood": 0.6},
 }
