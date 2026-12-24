@@ -32,7 +32,7 @@ static func kit(dir: String) -> Dictionary:
 const LOOKS := {
 	&"leaper": {"body": &"sam", "height": 1.7, "girth": 0.82, "skin": "8b9a62", "top": "4a1f1a", "bottom": "24201c", "hat": "3a2420", "hair": "16120e",
 		"bones": {"UpperArm.L*": 1.25, "UpperArm.R*": 1.25, "LowerArm.L*": 1.2, "LowerArm.R*": 1.2, "Head": 0.9}, "hunch": 0.45,
-		"clips": {"walk": &"crawl", "idle": &"crawl"}, "gait": {"shamble_below": 1.6, "run_from": 2.0}, "run_lean": 1.0, "wear": [&"spikes", &"boils", &"neck_growth", &"red_eyes"], "mark": "4a1210", "vein": "16240c", "blood": 0.9},
+		"clips": {"walk": &"crawl", "idle": &"crawl"}, "gait": {"shamble_below": 1.6, "run_from": 2.0}, "run_lean": 1.0, "run_duty": 0.25, "wear": [&"spikes", &"boils", &"neck_growth", &"red_eyes"], "mark": "4a1210", "vein": "16240c", "blood": 0.9},
 	&"strangler": {"body": &"strangler", "height": 2.05, "girth": 0.78,
 		"bones": {"Neck": Vector3(0.9, 2.2, 0.9), "Head": 0.85, "Tongue1*": Vector3(1.5, 2.6, 1.5)}, "hunch": 0.3, "shamble": {"stoop": 0.3, "head": 0.45, "arms": -0.2, "swing": 0.5, "drag": 0.25, "sway": 0.18}, "wear": [], "blood": 2.0, "dirt": 0.0},
 	&"bloater": {"body": &"bloater", "height": 1.85, "girth": 1.4,
@@ -44,7 +44,7 @@ const LOOKS := {
 		"bones": {"Neck": Vector3(0.9, 2.4, 0.9), "Head": 0.9}, "hunch": 0.15, "shamble": {"stoop": 0.3, "head": 0.55, "hang": -0.9, "swing": 0.5, "drag": 0.2}, "wear": [], "blood": 2.0, "dirt": 0.0, "glow": "4f8a12"},
 	&"rider": {"body": &"basic", "height": 1.2, "girth": 1.0, "skin": "8a7a66", "bottom": "4a3a2a", "belt": "2a221a",
 		"bones": {"UpperArm.L*": 1.35, "UpperArm.R*": 1.35, "Head": 1.15, "UpperLeg.L*": 0.8, "UpperLeg.R*": 0.8}, "hunch": 0.55, "wear": [], "blood": 0.64,
-		"clips": {"run": &"run_arms", "walk": &"run_arms"}},
+		"clips": {"run": &"run_arms", "walk": &"run_arms"}, "run_duty": 0.27},
 	&"brute": {"body": &"brute", "height": 2.95, "girth": 1.55, "tuck": 0.55,
 		"bones": {"UpperArm.L*": 1.4, "UpperArm.R*": 1.4, "Shoulder.L": 1.3, "Shoulder.R": 1.3, "Head": 0.6, "Torso": Vector3(1.2, 1.0, 1.15)}, "hunch": 0.35, "shamble": {"stoop": 0.35, "head": 0.1, "arms": -0.5, "hang": -0.9, "swing": 0.6, "drag": 0.6, "trail": 0.1, "sway": 0.22, "hip": 0.2, "cadence": 0.8, "lurch": 0.0},
 		"wear": [], "blood": 2.0, "dirt": 0.0},
