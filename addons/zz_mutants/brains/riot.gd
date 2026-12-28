@@ -9,17 +9,10 @@ extends "ZZ_SPECIAL_BRAIN"
 ## staggers it like a common, and a staggered riot zombie shows its back). It does not retreat:
 ## gear like that does not run.
 
+## Which act GameSpice Sim plays for this brain. A subclass that writes its own thinking sets it to `&""`.
+var native_act: StringName = &"riot"
 var _shooter: StringName = &""
 var _shot_at: float = -INF
-
-
-func _may_retreat() -> bool:
-	return false
-
-
-func _victim_bonus(id: StringName, at: Vector3) -> float:
-	# The one shooting it, if they are near enough to walk to.
-	return -12.0 if id == _shooter and now() - _shot_at < 4.0 else 0.0
 
 
 func damaged(amount: float, by: StringName) -> void:
@@ -27,21 +20,3 @@ func damaged(amount: float, by: StringName) -> void:
 	if by != &"":
 		_shooter = by
 		_shot_at = now()
-
-
-func _special(_delta: float) -> void:
-	var b := body()
-	forced = victim
-	var chasing := melee_chase(npc.def.move_speed)
-	forced = &""
-
-	if chasing:
-		if b.anim == ZzZombieBody.Anim.RUN or b.anim == ZzZombieBody.Anim.WALK:
-			b.anim = ZzZombieBody.Anim.BLOCK
-	else:
-		halt()
-		b.anim = ZzZombieBody.Anim.BLOCK
-
-	# Square to the gun while it walks: the last one to shoot it, if they shot it lately.
-	if _shooter != &"" and now() - _shot_at < 2.0 and not swinging() and survivor_is(_shooter, &"alive"):
-		face(survivor_at(_shooter) - npc.position())
