@@ -14,7 +14,7 @@ extends "ZZ_SPECIAL_BRAIN"
 const WALK := &"walk"
 const FLY := &"fly"
 const CHARGE := &"charge"
-const Pack := preload("mutant_pack.gd")
+const Pack := preload("ZZ_PACK_DIR/brains/mutant_pack.gd")
 
 
 ## Local offsets of the gun muzzles from the feet (x is the side, z the front).
