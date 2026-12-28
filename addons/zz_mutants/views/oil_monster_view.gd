@@ -8,11 +8,10 @@ const MODEL := "ZZ_PACK_DIR/zombies/zombie_oil_monster.glb"
 const MODEL_LOD1 := "ZZ_PACK_DIR/zombies/zombie_oil_monster_lod1.glb"
 const OIL_MONSTER_CREDITS := "Scary, Lovcraftian, Toothy, Oil-monster by lealeelu (CC-BY 4.0), modified; teeth: Tooth and spike collection by mStuff (CC0)"
 const OIL_CLIPS: Array[StringName] = [&"idle", &"slide", &"mouth_open", &"bite", &"grab", &"lift", &"swallow", &"flinch", &"die"]
-const SLIDE_SPEED := 3.0
 const ONE_SHOTS: Array[StringName] = [&"mouth_open", &"bite", &"flinch", &"die"]
 
-var _dead_t := -1.0
-var _flinch_left := 0.0
+## gs-sim draws the frame: speed, clip or pose, flinch and death.
+var native_pose: RefCounted = ClassDB.instantiate(&"GSSimPackView")
 
 
 func build(p_kind: StringName, p_variant: int) -> void:
@@ -42,6 +41,7 @@ func build(p_kind: StringName, p_variant: int) -> void:
 
 	_mesh = _model.find_children("*", "MeshInstance3D", true, false).front() as MeshInstance3D
 	_play(&"idle", 1.0)
+	native_pose.call(&"bind", self, body_id, _model, _skeleton, _anim, null, 0.0)  # perf-lint: allow dynamic_call a native class reached by name
 
 
 func _qualified(clip: StringName) -> StringName:
@@ -49,59 +49,15 @@ func _qualified(clip: StringName) -> StringName:
 
 
 func present(delta: float, anim: int, _flags: int) -> void:
-	if _model == null or _anim == null:
-		return
-
-	_frame += 1
-	var at := global_position
-
-	if _last_at != Vector3.INF and delta > 0.0:
-		var moved := Vector2(at.x - _last_at.x, at.z - _last_at.z).length() / delta
-		_speed = lerpf(_speed, moved, clampf(delta * 8.0, 0.0, 1.0))
-	_last_at = at
-
-	if anim == ZzZombieBody.Anim.DEAD and _dead_t < 0.0:
-		die(&"limp", Vector3.ZERO, 0)
-
-	if _dead_t >= 0.0:
-		_dead_t += delta
-		_anim.advance(delta)
-		return
-
-	_flinch_left = maxf(_flinch_left - delta, 0.0)
-	var clip := &"idle"
-	var rate := 1.0
-
-	if _flinch_left > 0.0:
-		clip = &"flinch"
-	elif anim == ZzZombieBody.Anim.SPIT:
-		clip = &"mouth_open"
-	elif anim == ZzZombieBody.Anim.EAT or anim == ZzZombieBody.Anim.ATTACK or anim == ZzZombieBody.Anim.STRIKE_DOWN:
-		clip = &"bite"
-	elif _speed > 0.3:
-		clip = &"slide"
-		rate = clampf(_speed / SLIDE_SPEED, 0.4, 2.0)
-
-	if clip != _clip:
-		_clip = clip
-		_anim.play(clip, 0.2)
-
-	_anim.speed_scale = rate
-	_anim.advance(delta)
+	native_pose.call(&"present", delta, anim)  # perf-lint: allow dynamic_call a native class reached by name
 
 
 func flinch(_from_side: float = 1.0, _head := false, _region := 2) -> void:
-	if _dead_t < 0.0:
-		_flinch_left = 0.4
-		_clip = &""
+	native_pose.call(&"flinch")  # perf-lint: allow dynamic_call a native class reached by name
 
 
 func die(_reaction: StringName, _push: Vector3, _seed: int) -> void:
-	if _dead_t < 0.0 and _anim != null:
-		_dead_t = 0.0
-		_clip = &"die"
-		_anim.speed_scale = 1.0
-		_anim.play(&"die", 0.1)
+	native_pose.call(&"die")  # perf-lint: allow dynamic_call a native class reached by name
 
 
 func set_fade(_alpha: float) -> void:
