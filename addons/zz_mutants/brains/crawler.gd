@@ -15,72 +15,11 @@ extends "ZZ_SPECIAL_BRAIN"
 ## hitboxes are 0.75 m tall), so the counter is looking down, which a team running from a mob
 ## does not do.
 
-const LUNGE := &"lunge"
 const RECOVER := &"recover"
 
 
-func _victim_bonus(id: StringName, at: Vector3) -> float:
-	var h := horde()
-	if h == null:
-		return 0.0
-
-	var player = h.game.player_by_id(id)
-	if player == null:
-		return 0.0
-
-	# Looking away is worth eight metres; a crawler seen coming is a crawler shot.
-	var to_me := npc.position() - at
-	to_me.y = 0.0
-	if to_me.length() > 0.1 and player.aim_direction().dot(to_me.normalized()) < 0.3:
-		return -8.0
-
-	return 0.0
-
-
-func _may_retreat() -> bool:
-	# It is too slow to run away; it keeps coming.
-	return false
-
-
-func _special(_delta: float) -> void:
-	var b := body()
-	var gap := distance_to(victim)
-	var reach := tune(&"grab_reach", 1.5)
-
-	match state:
-		RECOVER:
-			halt()
-			b.anim = ZzZombieBody.Anim.CRAWL
-			if in_state_for() > 1.2:
-				go(APPROACH)
-			return
-		LUNGE:
-			b.anim = ZzZombieBody.Anim.GRAB
-			go_to(survivor_at(victim), tune(&"lunge_speed", 4.5), 0.3)
-
-			if gap <= reach:
-				var h := horde()
-				if h != null and bool(h.call(&"pin", npc, victim, &"grab")):
-					halt()
-					go(&"holding")
-					return
-
-			if in_state_for() > 1.2:
-				cool_down(1.5)
-				go(RECOVER)
-			return
-
-	if cooled_down() and has_reacted() and gap <= reach + 1.6 and survivor_is(victim, &"up"):
-		go(LUNGE)
-		return
-
-	go_to(survivor_at(victim), npc.def.move_speed, 0.6)
-	b.anim = ZzZombieBody.Anim.CRAWL
-
-
-func _holding(_delta: float) -> void:
-	halt()
-	body().anim = ZzZombieBody.Anim.GRAB
+## Which act GameSpice Sim plays for this brain. A subclass that writes its own thinking sets it to `&""`.
+var native_act: StringName = &"crawler"
 
 
 func pin_released(released: StringName, why: StringName) -> void:
