@@ -8,12 +8,13 @@ extends "ZZ_SPECIAL_BRAIN"
 ## jetpack shot out falls it out of the sky and it never flies again. Parts are the body's
 ## [GSNpcLimbs] (`gunL`, `gunR`, `pack`), so a shot reaches them the way it reaches a limb.
 ##
-## [b]Flight does not follow the navmesh.[/b] [GSNpcHover] flies straight at a goal; this brain
+## [b]Flight does not follow the navmesh.[/b] The pack flies straight at a goal; GameSpice Sim
 ## raises the cruise height to clear the highest ground sampled along the way.
 
 const WALK := &"walk"
 const FLY := &"fly"
 const CHARGE := &"charge"
+const Pack := preload("mutant_pack.gd")
 
 
 ## Local offsets of the gun muzzles from the feet (x is the side, z the front).
@@ -21,7 +22,7 @@ const MUZZLE := Vector3(0.8, 2.1, -0.4)
 
 ## Which act GameSpice Sim plays for this brain. A subclass that writes its own thinking sets it to `&""`.
 var native_act: StringName = &"mutant"
-var hover := GSNpcHover.new()
+var hover := Pack.new()
 var _guns: Array[Dictionary] = [{}, {}]
 var _flight_until: float = -1.0
 var _flight_ready_at: float = 0.0
@@ -87,6 +88,6 @@ func _muzzle(slot: int) -> Vector3:
 func status() -> Dictionary:
 	return {
 		"state": String(state), "angry": _angry, "fuel": snappedf(hover.fuel, 0.1),
-		"hover": GSNpcHover.State.keys()[hover.state], "parts": _known_parts,
+		"hover": Pack.State.keys()[hover.state], "parts": _known_parts,
 		"guns": [String(_guns[0]["mode"]), String(_guns[1]["mode"])],
 	}
