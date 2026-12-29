@@ -10,4 +10,4 @@ Rules:
 - A pack replacing this one supplies its own `brain` (path, via the pack mount); no `class_name`, no `uid://`.
 - Tuning lives in cfg/addon/zombie_zone/packs.yml `monsters:`.
 
-Not done yet: the 13 built-in specials are still in the game; the director `SPECIALS` pool, the hard preloads (zz_client_state.gd, zz_world_view_base.gd) and brute/sleeper handling are not yet optional.
+The 13 special kinds are `core` rows of this pack's provider (`kinds.gd`); Zombie Zone's `examples/headless_packs.gd` checks that the game runs without them.
