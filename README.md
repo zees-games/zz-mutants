@@ -1,6 +1,6 @@
 Mutants for Zombie Zone, a recommended Workshop pack: the game's 13 special infected and the Parasite Host. Without the pack the game has the common zombie only, and runs.
 
-![The 14 monsters in the pack: the spawn menu icons, rendered by Zombie Zone](docs/monsters.png)
+![The 14 monsters in the pack: the spawn menu icons, rendered by Zombie Zone](https://raw.githubusercontent.com/zees-games/zz-mutants/main/docs/monsters.png)
 
 Workshop page: https://moddingcommunity.com/a/156-mutants
 
@@ -42,6 +42,10 @@ The Parasite Host is the pack's one `provides.json` entry. The other 13 are `cor
 ## Quality and ongoing improvement
 
 The monsters' models, animation and balance are still being improved.
+
+## Documentation
+
+- [`docs/mutant-provider.md`](docs/mutant-provider.md): A mutant pack ships addons/<id>/spawn_provider.gd, scanned by Zombie Zone's ZzPacks, the same file every ZZ monster pack uses.
 
 ## Status
 

@@ -1,3 +1,5 @@
+<p align="right"><a href="../README.md">← Back to README</a></p>
+
 # Mutant provider interface
 
 A mutant pack ships `addons/<id>/spawn_provider.gd`, scanned by Zombie Zone's `ZzPacks`, the same file every ZZ monster pack uses. Each row is
