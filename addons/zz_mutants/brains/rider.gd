@@ -8,17 +8,14 @@ extends "ZZ_SPECIAL_BRAIN"
 ## a direction from three pulls: away from every other survivor, toward the nearest acid or fire,
 ## and toward the thickest crowd of commons. The victim fights back with nothing but their
 ## friends, who have to catch up and shove it off.
+##
+## [b]Held by a player[/b], the ability key leaps along where they face (driven_leap_range, 6 m), and
+## whoever it passes close to in the air is ridden; then the player's stick steers them.
 
 
 ## Which act GameSpice Sim plays for this brain. A subclass that writes its own thinking sets it to `&""`.
 var native_act: StringName = &"rider"
 var _leapt_at: float = 0.0
-
-
-## Held by a player: the ability key leaps along where they face (driven_leap_range, 6 m), and
-## whoever it passes close to in the air is ridden; then the player's stick steers them.
-func _driven_special(delta: float, pressed: int) -> bool:
-	return mind().mutant_driven(self, delta, pressed)  # perf-lint: allow dynamic_call a native class reached by name
 
 
 func pin_released(released: StringName, why: StringName) -> void:

@@ -13,10 +13,3 @@ extends "ZZ_SPECIAL_BRAIN"
 var native_act: StringName = &"riot"
 var _shooter: StringName = &""
 var _shot_at: float = -INF
-
-
-func damaged(amount: float, by: StringName) -> void:
-	super(amount, by)
-	if by != &"":
-		_shooter = by
-		_shot_at = now()

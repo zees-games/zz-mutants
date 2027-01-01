@@ -14,6 +14,9 @@ extends "ZZ_SPECIAL_BRAIN"
 ## does not steer. A survivor who sidesteps the wind-up watches it run past into a wall, and the
 ## ram that hit the wall stands stunned for a second. It likes a victim lined up with others
 ## behind them, because everybody near the line goes flying.
+##
+## [b]Held by a player[/b], the ability key winds up and charges the way they face, and the wind-up,
+## the charge, the carry and the stun are the AI's own.
 
 const CHARGE := &"charge"
 
@@ -31,12 +34,6 @@ func stagger(direction: Vector3, seconds: float, strength: float = 4.0) -> void:
 		return
 
 	super(direction, seconds * 0.5, strength * 0.5)
-
-
-## Held by a player: the ability key winds up and charges the way they face, and the wind-up,
-## the charge, the carry and the stun are the AI's own.
-func _driven_special(delta: float, pressed: int) -> bool:
-	return mind().mutant_driven(self, delta, pressed)  # perf-lint: allow dynamic_call a native class reached by name
 
 
 func pin_released(released: StringName, why: StringName) -> void:

@@ -13,6 +13,9 @@ extends "ZZ_SPECIAL_BRAIN"
 ## so a survivor who runs in a straight line is hit and one who turns is not.
 ##
 ## [b]It cannot be shoved and it does not retreat.[/b] Fire slows its burning, not it.
+##
+## [b]Held by a player[/b], the ability key winds up a rock (the AI's 1.5 s) and throws it where they
+## look when it lets go, pitch included, at most rock_range out. Fire is its swing, as for any body.
 
 
 ## Which act GameSpice Sim plays for this brain. A subclass that writes its own thinking sets it to `&""`.
@@ -31,16 +34,3 @@ func _build() -> void:
 
 func stagger(_direction: Vector3, _seconds: float, _strength: float = 4.0) -> void:
 	pass
-
-
-func damaged(amount: float, by: StringName) -> void:
-	super(amount, by)
-
-	if by != &"":
-		_grudge[by] = float(_grudge.get(by, 0.0)) + amount
-
-
-## Held by a player: the ability key winds up a rock (the AI's 1.5 s) and throws it where they
-## look when it lets go, pitch included, at most rock_range out. Fire is its swing, as for any body.
-func _driven_special(delta: float, pressed: int) -> bool:
-	return mind().mutant_driven(self, delta, pressed)  # perf-lint: allow dynamic_call a native class reached by name

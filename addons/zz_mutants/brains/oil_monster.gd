@@ -25,14 +25,6 @@ func _build() -> void:
 		h.call(&"configure_goo", npc.def.meta)
 
 
-## Damage it takes while eating counts toward breaking the meal off.
-func damaged(amount: float, by: StringName) -> void:
-	super(amount, by)
-
-	if state == EAT:
-		_eat_taken += amount
-
-
 func _npc_died(by: StringName) -> void:
 	super(by)
 	var h := horde()

@@ -2,7 +2,7 @@ extends "ZZ_VIEW_PARENT"
 
 ## The mutant as drawn: its own rigid-skinned model with idle, walk, run, attack, hit and death clips
 ## (`zombies/mutant_clips.tres`); jetpack and gun moves are posed by code, with exhaust and sparks where a part is shot off.
-## It keeps the zombie view's seams (build, present, flinch, die, the limb cuts) so the world view treats it alike.
+## It keeps the zombie view's seams (build, die, the limb cuts) so the world view treats it alike.
 
 const MODEL := "ZZ_PACK_DIR/zombies/zombie_mutant.glb"
 const MUTANT_CREDITS := "Buff Mutant 2.0 by Zeldrix (CC-BY 4.0), modified"
@@ -14,7 +14,7 @@ const EXHAUST := Vector3(0.0, 1.5, 0.55)
 var _thruster: GSFxThruster = null
 var _stump_fx: Dictionary = {}
 var _player: AnimationPlayer = null
-## gs-sim draws the frame: speed, clip or pose, flinch and death.
+## gs-sim draws the frame: speed, clip or pose, flinch and death. The game's own `present` and `flinch` reach it.
 var native_pose: RefCounted = ClassDB.instantiate(&"GSSimPackView")
 
 
@@ -61,17 +61,9 @@ func build(p_kind: StringName, p_variant: int) -> void:
 	native_pose.call(&"bind", self, body_id, _model, _skeleton, _player, _thruster, 0.0)  # perf-lint: allow dynamic_call a native class reached by name
 
 
-func present(delta: float, anim: int, _flags: int) -> void:
-	native_pose.call(&"present", delta, anim)  # perf-lint: allow dynamic_call a native class reached by name
-
-
 ## The mutant's parts are guns and a pack: a cut sparks (see [method _part_lost]) and does not bleed on the walls.
 func _spray_walls(_joint: Vector3, _impulse: Vector3) -> void:
 	pass
-
-
-func flinch(_from_side: float = 1.0, _head := false, _region := 2) -> void:
-	native_pose.call(&"flinch")  # perf-lint: allow dynamic_call a native class reached by name
 
 
 func set_fade(_alpha: float) -> void:

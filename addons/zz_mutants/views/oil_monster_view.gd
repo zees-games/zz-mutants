@@ -1,7 +1,7 @@
 extends "ZZ_VIEW_PARENT"
 
 ## The oil monster as drawn: its own baked model and clips (slide, mouth_open for the spit, bite, flinch, die),
-## with a dark glossy material and goo drips. It keeps the zombie view's seams (build, present, flinch, die) so the
+## with a dark glossy material and goo drips. It keeps the zombie view's seams (build, die) so the
 ## world view treats it like any zombie. The mouth faces +Z in the file; this family's forward is -Z, so it is turned by PI.
 
 const MODEL := "ZZ_PACK_DIR/zombies/zombie_oil_monster.glb"
@@ -10,7 +10,7 @@ const OIL_MONSTER_CREDITS := "Scary, Lovcraftian, Toothy, Oil-monster by lealeel
 const OIL_CLIPS: Array[StringName] = [&"idle", &"slide", &"mouth_open", &"bite", &"grab", &"lift", &"swallow", &"flinch", &"die"]
 const ONE_SHOTS: Array[StringName] = [&"mouth_open", &"bite", &"flinch", &"die"]
 
-## gs-sim draws the frame: speed, clip or pose, flinch and death.
+## gs-sim draws the frame: speed, clip or pose, flinch and death. The game's own `present` and `flinch` reach it.
 var native_pose: RefCounted = ClassDB.instantiate(&"GSSimPackView")
 
 
@@ -46,14 +46,6 @@ func build(p_kind: StringName, p_variant: int) -> void:
 
 func _qualified(clip: StringName) -> StringName:
 	return clip
-
-
-func present(delta: float, anim: int, _flags: int) -> void:
-	native_pose.call(&"present", delta, anim)  # perf-lint: allow dynamic_call a native class reached by name
-
-
-func flinch(_from_side: float = 1.0, _head := false, _region := 2) -> void:
-	native_pose.call(&"flinch")  # perf-lint: allow dynamic_call a native class reached by name
 
 
 func die(_reaction: StringName, _push: Vector3, _seed: int) -> void:

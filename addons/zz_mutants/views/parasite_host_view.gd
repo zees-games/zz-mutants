@@ -3,11 +3,11 @@ extends "ZZ_VIEW_PARENT"
 ## The Parasite Host as drawn: "Scary Monster" by Bekalo Animations (CC BY 4.0), a Mixamo-rigged model whose one clip
 ## is a bind pose. Its idle, walk, run, attack, hit and death are posed by gs-sim, from a phase and the
 ## state, so there is no clip file to keep in step with the model. `ZZ_VIEW_PARENT` and `ZZ_PACK_DIR` are filled in
-## by the game's ZzPackViews. Needs no game class: it draws on the zombie view's seams (build, present, flinch, die).
+## by the game's ZzPackViews. Needs no game class: it draws on the zombie view's seams (build, die).
 
 const MODEL := "ZZ_PACK_DIR/monsters/parasite_host.glb"
 const HEIGHT := 2.25
-## gs-sim draws the frame: speed, clip or pose, flinch and death.
+## gs-sim draws the frame: speed, clip or pose, flinch and death. The game's own `present` and `flinch` reach it.
 var native_pose: RefCounted = ClassDB.instantiate(&"GSSimPackView")
 
 
@@ -78,14 +78,6 @@ func _fit() -> float:
 	var lift := -box.position.y * rate
 	_model.position = Vector3(0.0, lift, 0.0)
 	return lift
-
-
-func present(delta: float, anim: int, _flags: int) -> void:
-	native_pose.call(&"present", delta, anim)  # perf-lint: allow dynamic_call a native class reached by name
-
-
-func flinch(_from_side: float = 1.0, _head := false, _region := 2) -> void:
-	native_pose.call(&"flinch")  # perf-lint: allow dynamic_call a native class reached by name
 
 
 func set_fade(_alpha: float) -> void:

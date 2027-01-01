@@ -30,14 +30,6 @@ func _build() -> void:
 	go(SITTING)
 
 
-func damaged(amount: float, by: StringName) -> void:
-	super(amount, by)
-
-	if state == SITTING or state == RISING:
-		_blame[by] = float(_blame.get(by, 0.0)) + 1000.0
-		meter = tune(&"startle_seconds", 3.0)
-
-
 func stagger(_direction: Vector3, _seconds: float, _strength: float = 4.0) -> void:
 	pass
 
