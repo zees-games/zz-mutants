@@ -40,7 +40,8 @@ func build(p_kind: StringName, p_variant: int) -> void:
 		(m as MeshInstance3D).visibility_range_end = lod.draw_until if lod != null else 120.0
 
 	_mesh = _model.find_children("*", "MeshInstance3D", true, false).front() as MeshInstance3D
-	_play(&"idle", 1.0)
+	if _anim.has_animation(&"idle"):
+		_anim.play(&"idle")
 	native_pose.call(&"bind", self, body_id, _model, _skeleton, _anim, null, 0.0)  # perf-lint: allow dynamic_call a native class reached by name
 
 

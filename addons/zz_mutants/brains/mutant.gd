@@ -66,10 +66,15 @@ func force_dive() -> void:
 ## Fires both guns' zap beams at the victim now, past the cooldown and the prop roll.
 func zap_now() -> int:
 	var h := horde()
-	var at := survivor_at(victim)
-
-	if h == null or at == Vector3.INF:
+	if h == null:
 		return 0
+
+	var facts: Dictionary = (h.get(&"_survivors") as Dictionary).get(victim, {})
+
+	if not facts.get("alive", false):
+		return 0
+
+	var at: Vector3 = facts["position"]
 
 	for slot in _guns.size():
 		h.call(&"beam", &"beam_zap", _muzzle(slot), at + Vector3(0.0, 1.1, 0.0))
